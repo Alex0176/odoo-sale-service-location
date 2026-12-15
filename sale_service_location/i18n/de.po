@@ -118,7 +118,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:sale_service_location.report_invoice_document_service_location
 #: model_terms:ir.ui.view,arch_db:sale_service_location.report_saleorder_document_service_location
 msgid "Tax ID"
-msgstr ""
+msgstr "USt-IdNr."
 
 #. module: sale_service_location
 #. odoo-python
