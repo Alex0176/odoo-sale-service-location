@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Same two-column block in the three address variants of the invoice. The payment communication paragraph is
+         left alone: the invoice preview view looks for exactly that spot. -->
+    <template id="report_invoice_document_service_location" inherit_id="account.report_invoice_document" priority="40">
+        <xpath expr="//div[@name='address_not_same_as_shipping']//div[@id='partner_vat_address_not_same_as_shipping']" position="after">
+            <table class="o_service_location_table" t-if="o.service_location_id" style="width: 100%;">
+                <tr>
+                    <td style="width: 50%; vertical-align: top; padding-right: 1em;" name="main_address">
+                        <div style="font-size: 85%;" class="text-muted">Main address:</div>
+                        <div t-field="o.partner_id" class="mb-0"
+                             t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                        <div t-if="o.partner_id.vat">
+                            <t t-if="o.company_id.account_fiscal_country_id.vat_label" t-out="o.company_id.account_fiscal_country_id.vat_label"/>
+                            <t t-else="">Tax ID</t>: <span t-field="o.partner_id.vat"/>
+                        </div>
+                    </td>
+                    <td style="width: 50%; vertical-align: top;" name="service_location">
+                        <div style="font-size: 85%;" class="text-muted">Delivery address / place of service:</div>
+                        <div t-field="o.service_location_id"
+                             t-options='{"widget": "contact", "fields": ["name", "address"], "no_marker": True}'/>
+                    </td>
+                </tr>
+            </table>
+        </xpath>
+        <xpath expr="//div[@name='address_not_same_as_shipping']//address[@t-field='o.partner_id']" position="attributes">
+            <attribute name="t-if">not o.service_location_id</attribute>
+        </xpath>
+        <xpath expr="//div[@name='address_not_same_as_shipping']//div[@id='partner_vat_address_not_same_as_shipping']" position="attributes">
+            <attribute name="t-if">o.partner_id.vat and not o.service_location_id</attribute>
+        </xpath>
+        <xpath expr="//div[@name='address_same_as_shipping']//div[@id='partner_vat_address_same_as_shipping']" position="after">
+            <table class="o_service_location_table" t-if="o.service_location_id" style="width: 100%;">
+                <tr>
+                    <td style="width: 50%; vertical-align: top; padding-right: 1em;" name="main_address">
+                        <div style="font-size: 85%;" class="text-muted">Main address:</div>
+                        <div t-field="o.partner_id" class="mb-0"
+                             t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                        <div t-if="o.partner_id.vat">
+                            <t t-if="o.company_id.account_fiscal_country_id.vat_label" t-out="o.company_id.account_fiscal_country_id.vat_label"/>
+                            <t t-else="">Tax ID</t>: <span t-field="o.partner_id.vat"/>
+                        </div>
+                    </td>
+                    <td style="width: 50%; vertical-align: top;" name="service_location">
+                        <div style="font-size: 85%;" class="text-muted">Delivery address / place of service:</div>
+                        <div t-field="o.service_location_id"
+                             t-options='{"widget": "contact", "fields": ["name", "address"], "no_marker": True}'/>
+                    </td>
+                </tr>
+            </table>
+        </xpath>
+        <xpath expr="//div[@name='address_same_as_shipping']//address[@t-field='o.partner_id']" position="attributes">
+            <attribute name="t-if">not o.service_location_id</attribute>
+        </xpath>
+        <xpath expr="//div[@name='address_same_as_shipping']//div[@id='partner_vat_address_same_as_shipping']" position="attributes">
+            <attribute name="t-if">o.partner_id.vat and not o.service_location_id</attribute>
+        </xpath>
+        <xpath expr="//div[@name='no_shipping']//div[@id='partner_vat_no_shipping']" position="after">
+            <table class="o_service_location_table" t-if="o.service_location_id" style="width: 100%;">
+                <tr>
+                    <td style="width: 50%; vertical-align: top; padding-right: 1em;" name="main_address">
+                        <div style="font-size: 85%;" class="text-muted">Main address:</div>
+                        <div t-field="o.partner_id" class="mb-0"
+                             t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                        <div t-if="o.partner_id.vat">
+                            <t t-if="o.company_id.account_fiscal_country_id.vat_label" t-out="o.company_id.account_fiscal_country_id.vat_label"/>
+                            <t t-else="">Tax ID</t>: <span t-field="o.partner_id.vat"/>
+                        </div>
+                    </td>
+                    <td style="width: 50%; vertical-align: top;" name="service_location">
+                        <div style="font-size: 85%;" class="text-muted">Delivery address / place of service:</div>
+                        <div t-field="o.service_location_id"
+                             t-options='{"widget": "contact", "fields": ["name", "address"], "no_marker": True}'/>
+                    </td>
+                </tr>
+            </table>
+        </xpath>
+        <xpath expr="//div[@name='no_shipping']//address[@t-field='o.partner_id']" position="attributes">
+            <attribute name="t-if">not o.service_location_id</attribute>
+        </xpath>
+        <xpath expr="//div[@name='no_shipping']//div[@id='partner_vat_no_shipping']" position="attributes">
+            <attribute name="t-if">o.partner_id.vat and not o.service_location_id</attribute>
+        </xpath>
+    </template>
+</odoo>

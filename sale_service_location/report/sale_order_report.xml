@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- With a service location chosen, the address block shows two columns: main address left, service location
+         right. Without one nothing changes. Order matters: the table is inserted after the VAT line first, only then
+         the originals get their extra condition (the xpath on t-if would not match afterwards). -->
+    <template id="report_saleorder_document_service_location" inherit_id="sale.report_saleorder_document" priority="40">
+        <xpath expr="//t[@t-set='address']/p[@t-if='doc.partner_id.vat']" position="after">
+            <table class="o_service_location_table" t-if="doc.service_location_id" style="width: 100%;">
+                <tr>
+                    <td style="width: 50%; vertical-align: top; padding-right: 1em;" name="main_address">
+                        <div style="font-size: 85%;" class="text-muted">Main address:</div>
+                        <div t-field="doc.partner_id" class="mb-0"
+                             t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                        <p t-if="doc.partner_id.vat" class="mb-0">
+                            <t t-if="doc.company_id.account_fiscal_country_id.vat_label" t-out="doc.company_id.account_fiscal_country_id.vat_label"/>
+                            <t t-else="">Tax ID</t>: <span t-field="doc.partner_id.vat"/>
+                        </p>
+                    </td>
+                    <td style="width: 50%; vertical-align: top;" name="service_location">
+                        <div style="font-size: 85%;" class="text-muted">Delivery address / place of service:</div>
+                        <div t-field="doc.service_location_id"
+                             t-options='{"widget": "contact", "fields": ["name", "address"], "no_marker": True}'/>
+                    </td>
+                </tr>
+            </table>
+        </xpath>
+        <xpath expr="//t[@t-set='address']/div[@t-field='doc.partner_id']" position="attributes">
+            <attribute name="t-if">not doc.service_location_id</attribute>
+        </xpath>
+        <xpath expr="//t[@t-set='address']/p[@t-if='doc.partner_id.vat']" position="attributes">
+            <attribute name="t-if">doc.partner_id.vat and not doc.service_location_id</attribute>
+        </xpath>
+    </template>
+</odoo>
